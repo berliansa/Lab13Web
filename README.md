@@ -144,7 +144,7 @@ Evaluasi kemudahan penggunaan dilakukan terhadap *3 responden* (R1, R2, dan R3) 
   ![Usability Responden](55_usability_responden.png)
 
 * Rekapitulasi Hasil Kuesioner Usability Responden:
-  ![Usability Kuesioner] (56_usability_kuesioner.png)
+  ![Usability Kuesioner](56_usability_kuesioner)
 
 ---
 
