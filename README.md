@@ -57,13 +57,13 @@ Pada tahap ini dilakukan pengujian terhadap alur autentikasi pengguna, pembatasa
 Pengujian login valid, login tidak valid, akses tanpa sesi, dan logout berjalan sesuai harapan (PASS). Pada pengujian validasi form kosong (TC-05), atribut HTML5 required berhasil menahan pengiriman form sebelum diisi.
 
 * Validasi Form Tambah Artikel dalam Keadaan Kosong (TC-05):
-  ![Validasi Kosong](screenshots/49_validasi_kosong.png)
+  ![Validasi Kosong](49_validasi_kosong.png)
 
 #### 2. Pengujian Request API POST
 Pengujian pengiriman data artikel melalui antarmuka Fetch API (TC-09 dan TC-10) mendapatkan respons status 403 Forbidden dari server karena pemeriksaan token CSRF belum terpenuhi.
 
 * Pengujian API POST Ditolak Server dengan Status 403 Forbidden (TC-09 & TC-10):
-  ![API Post 403](screenshots/50_api_post_403.png)
+  ![API Post 403](50_api_post_403.png)
 
 ---
 
@@ -77,13 +77,13 @@ Pemeriksaan pada log PHP dan Apache menunjukkan tidak terjadi PHP fatal error, m
 * assets/js/artikel-api.js: Memvalidasi keberadaan tag meta CSRF dan mengirimkan nilainya melalui header X-CSRF-Token.
 
 * Kode Perbaikan Sinkronisasi Token CSRF pada Project:
-  ![Perbaikan CSRF](screenshots/57_perbaikan_csrf.png)
+  ![Perbaikan CSRF](57_perbaikan_csrf.png)
 
 #### 4. Pengujian Ulang (Regression Testing)
 Setelah perubahan kode disimpan, dilakukan pengujian ulang pada formulir tambah artikel. Pengujian ulang menunjukkan pengiriman form masih merespons status 200 tanpa menambahkan artikel baru ke daftar, sehingga status tercatat secara objektif sebagai FAIL.
 
 * Hasil Pengujian Ulang Form Tambah Artikel pada Tab Network DevTools:
-  ![Regression Test](screenshots/58_regression_test.png)
+  ![Regression Test](58_regression_test.png)
 
 ---
 
@@ -94,16 +94,16 @@ Pengukuran performa dilakukan menggunakan tab *Network* pada Chrome DevTools dan
 Pada kondisi awal sebelum optimasi cache, kedua halaman diukur jumlah request, ukuran data yang ditransfer, dan skor Lighthouse Performance.
 
 * Pengukuran Tab Network Halaman Dashboard Sebelum Optimasi (2 requests, 1.4 kB transferred):
-  ![Network Dashboard Before](screenshots/51_network_dashboard_before.png)
+  ![Network Dashboard Before](51_network_dashboard_before.png)
 
 * Hasil Audit Lighthouse Halaman Dashboard Sebelum Optimasi (Performance: 100):
-  ![Lighthouse Dashboard Before](screenshots/52_lighthouse_dashboard_before.png)
+  ![Lighthouse Dashboard Before](52_lighthouse_dashboard_before.png)
 
 * Pengukuran Tab Network Halaman Login Sebelum Optimasi (2 requests, 32.5 kB transferred):
-  ![Network Login Before](screenshots/53_network_login_before.png)
+  ![Network Login Before](53_network_login_before.png)
 
 * Hasil Audit Lighthouse Halaman Login Sebelum Optimasi (Performance: 100):
-  ![Lighthouse Login Before](screenshots/54_lighthouse_login_before.png)
+  ![Lighthouse Login Before](54_lighthouse_login_before.png)
 
 #### 6. Optimasi Browser Cache (.htaccess) dan Pengukuran Ulang
 Optimasi dilakukan dengan menambahkan aturan modul mod_expires pada berkas .htaccess di root direktori lab10_php_oop agar browser menyimpan aset statis (text/css, application/javascript, image/png, image/jpeg) selama 7 hari:
@@ -129,7 +129,7 @@ Setelah aturan disimpan dan halaman Dashboard dimuat ulang dua kali dengan opsi 
 | Status Cache Aset | Sebelum optimasi | favicon.ico dimuat dari (disk cache) | Sebelum optimasi |
 
 * Hasil Tab Network Halaman Dashboard Setelah Optimasi Cache:
-  ![Performa After](screenshots/59_performa_after.png)
+  ![Performa After](59_performa_after.png)
 
 ---
 
@@ -141,10 +141,10 @@ Evaluasi kemudahan penggunaan dilakukan terhadap *3 responden* (R1, R2, dan R3) 
 * Dari total 18 item penilaian kuesioner (3 responden × 6 pernyataan), diperoleh total skor *68* dengan nilai rata-rata *68 / 18 = 3,78 dari 5*.
 
 * Hasil Pengujian Lima Skenario Tugas pada Tiga Responden:
-  ![Usability Responden](screenshots/55_usability_responden.png)
+  ![Usability Responden](55_usability_responden.png)
 
 * Rekapitulasi Hasil Kuesioner Usability Responden:
-  ![Usability Kuesioner](screenshots/56_usability_kuesioner.png)
+  ![Usability Kuesioner] (56_usability_kuesioner.png)
 
 ---
 
@@ -174,25 +174,25 @@ Materi tambahan membahas penerapan paginasi berbasis LIMIT dan OFFSET pada query
 
 ## Jawaban Pertanyaan Refleksi
 
-1. Apa perbedaan pengujian fungsional dan nonfungsional? Berikan contoh dari aplikasi Anda.
+1. *Apa perbedaan pengujian fungsional dan nonfungsional? Berikan contoh dari aplikasi Anda.*
    Pengujian fungsional memverifikasi kesesuaian fitur aplikasi dengan spesifikasi kebutuhan (contoh: pengujian login, logout, dan tambah artikel). Pengujian nonfungsional mengevaluasi aspek kualitas operasional sistem (contoh: audit kecepatan pemuatan halaman dengan Lighthouse dan evaluasi usability oleh responden).
 
-2. Mengapa test case perlu memiliki hasil yang diharapkan dan hasil aktual?
+2. *Mengapa test case perlu memiliki hasil yang diharapkan dan hasil aktual?*
    Hasil yang diharapkan berfungsi sebagai tolok ukur keberhasilan pengujian, sedangkan hasil aktual mencatat perilaku nyata sistem saat diuji. Perbandingan keduanya menentukan status PASS atau FAIL secara objektif.
 
-3. Bagaimana Anda membedakan masalah pada frontend, backend, database, dan API?
+3. *Bagaimana Anda membedakan masalah pada frontend, backend, database, dan API?*
    Masalah frontend diperiksa melalui tampilan antarmuka dan tab Console browser; masalah backend diperiksa pada kode logika PHP dan log server; masalah database diperiksa melalui koneksi dan query SQL di phpMyAdmin; sedangkan masalah API diperiksa melalui tab Network untuk melihat status HTTP, header, payload, dan respons JSON.
 
-4. Mengapa error detail tidak sebaiknya ditampilkan kepada pengguna pada lingkungan produksi?
+4. *Mengapa error detail tidak sebaiknya ditampilkan kepada pengguna pada lingkungan produksi?*
    Karena detail error teknis dapat membocorkan struktur direktori, nama kolom database, atau celah konfigurasi server kepada pihak luar. Pengguna cukup menerima pesan peringatan umum, sementara detail error dicatat pada log server.
 
-5. Apa indikator performa yang paling relevan untuk halaman yang Anda uji? Jelaskan alasannya.
+5. *Apa indikator performa yang paling relevan untuk halaman yang Anda uji? Jelaskan alasannya.*
    Indikator yang paling relevan adalah jumlah request, ukuran data yang ditransfer (transferred size), pemanfaatan cache, dan skor Lighthouse Performance karena secara langsung menggambarkan efisiensi pemuatan sumber daya halaman.
 
-6. Temuan usability apa yang paling menghambat responden dan bagaimana Anda akan memperbaikinya?
+6. *Temuan usability apa yang paling menghambat responden dan bagaimana Anda akan memperbaikinya?*
    Hambatan utama terdapat pada fitur penambahan dan pengeditan artikel (U-03 dan U-04) yang gagal menyimpan data. Perbaikannya adalah menelusuri pemrosesan POST pada modul artikel serta menambahkan notifikasi status berhasil atau gagal yang jelas kepada pengguna.
 
-7. Mengapa pengujian ulang diperlukan setelah perbaikan kode?
+7. *Mengapa pengujian ulang diperlukan setelah perbaikan kode?*
    Pengujian ulang (regression testing) diperlukan untuk memastikan perbaikan kode benar-benar menyelesaikan bug yang ditemukan sekaligus memastikan perubahan tersebut tidak merusak fitur lain yang sebelumnya sudah berjalan normal.
 
 ---
